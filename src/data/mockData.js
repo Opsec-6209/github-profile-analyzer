@@ -1,0 +1,328 @@
+const avatars = {
+  torvalds: "https://avatars.githubusercontent.com/u/1024025?v=4",
+  gaearon: "https://avatars.githubusercontent.com/u/810438?v=4",
+  mojombo: "https://avatars.githubusercontent.com/u/1?v=4",
+  yyx990803: "https://avatars.githubusercontent.com/u/499550?v=4",
+  default: "https://avatars.githubusercontent.com/u/583231?v=4",
+};
+
+const generateRepos = (username) => [
+  {
+    id: 1,
+    name: `${username}/awesome-project`,
+    description: "A comprehensive toolkit for modern web development workflows and build optimization",
+    stars: 2847,
+    forks: 412,
+    language: "TypeScript",
+  },
+  {
+    id: 2,
+    name: `${username}/dotfiles`,
+    description: "Personal configuration files for a productive development environment",
+    stars: 1532,
+    forks: 198,
+    language: "Shell",
+  },
+  {
+    id: 3,
+    name: `${username}/cli-toolkit`,
+    description: "A blazing-fast CLI framework with interactive prompts and plugin support",
+    stars: 3891,
+    forks: 567,
+    language: "JavaScript",
+  },
+  {
+    id: 4,
+    name: `${username}/react-ui`,
+    description: "Accessible, composable React components built with modern patterns",
+    stars: 5642,
+    forks: 823,
+    language: "TypeScript",
+  },
+  {
+    id: 5,
+    name: `${username}/data-viz`,
+    description: "Declarative data visualization library for React applications",
+    stars: 2103,
+    forks: 301,
+    language: "JavaScript",
+  },
+  {
+    id: 6,
+    name: `${username}/rusty-parser`,
+    description: "High-performance parser combinators written in Rust, compiled to WASM",
+    stars: 978,
+    forks: 87,
+    language: "Rust",
+  },
+];
+
+const languages = [
+  { name: "JavaScript", percentage: 38, color: "#f1e05a" },
+  { name: "TypeScript", percentage: 27, color: "#3178c6" },
+  { name: "Python", percentage: 15, color: "#3572A5" },
+  { name: "CSS", percentage: 10, color: "#563d7c" },
+  { name: "Rust", percentage: 6, color: "#dea584" },
+  { name: "Shell", percentage: 4, color: "#89e051" },
+];
+
+const profiles = {
+  torvalds: {
+    username: "torvalds",
+    name: "Linus Torvalds",
+    bio: "Creator of Linux and Git. Making the world better with open source, one commit at a time.",
+    followers: 234000,
+    following: 0,
+    publicRepos: 8,
+    languages: [
+      { name: "C", percentage: 78, color: "#555555" },
+      { name: "Assembly", percentage: 8, color: "#6E4C13" },
+      { name: "Shell", percentage: 7, color: "#89e051" },
+      { name: "Perl", percentage: 4, color: "#0298c3" },
+      { name: "Python", percentage: 3, color: "#3572A5" },
+    ],
+    repos: [
+      {
+        id: 1,
+        name: "torvalds/linux",
+        description: "Linux kernel source tree - the heart of millions of devices worldwide",
+        stars: 189000,
+        forks: 55000,
+        language: "C",
+      },
+      {
+        id: 2,
+        name: "torvalds/subsurface",
+        description: "Open source dive log software for recreational, tech, and free divers",
+        stars: 4200,
+        forks: 1200,
+        language: "C++",
+      },
+      {
+        id: 3,
+        name: "torvalds/test-tlb",
+        description: "TLB shootdown performance testing tool for the Linux kernel",
+        stars: 680,
+        forks: 120,
+        language: "C",
+      },
+      {
+        id: 4,
+        name: "torvalds/uemis",
+        description: "UEMIS Zurich SDA dive computer downloader utility",
+        stars: 340,
+        forks: 45,
+        language: "C",
+      },
+      {
+        id: 5,
+        name: "torvalds/libdc-for-dirk",
+        description: "Libdivecomputer fork with experimental dive computer protocol support",
+        stars: 210,
+        forks: 30,
+        language: "C",
+      },
+    ],
+  },
+  gaearon: {
+    username: "gaearon",
+    name: "Dan Abramov",
+    bio: "Building tools that make developers' lives easier. Co-authored Redux, Create React App, and React core features.",
+    followers: 89000,
+    following: 42,
+    publicRepos: 67,
+    languages: [
+      { name: "JavaScript", percentage: 52, color: "#f1e05a" },
+      { name: "TypeScript", percentage: 28, color: "#3178c6" },
+      { name: "HTML", percentage: 12, color: "#e34c26" },
+      { name: "CSS", percentage: 5, color: "#563d7c" },
+      { name: "Shell", percentage: 3, color: "#89e051" },
+    ],
+    repos: [
+      {
+        id: 1,
+        name: "gaearon/react-hot-loader",
+        description: "Tweak React components in real time without losing state",
+        stars: 12200,
+        forks: 850,
+        language: "JavaScript",
+      },
+      {
+        id: 2,
+        name: "gaearon/redux-devtools",
+        description: "DevTools for Redux with hot reloading, action replay, and customizable UI",
+        stars: 13400,
+        forks: 1100,
+        language: "JavaScript",
+      },
+      {
+        id: 3,
+        name: "gaearon/overreacted.io",
+        description: "Personal blog about React, JavaScript, and the craft of programming",
+        stars: 6800,
+        forks: 1900,
+        language: "JavaScript",
+      },
+      {
+        id: 4,
+        name: "gaearon/suspense-experimental",
+        description: "Experimental demo of React Suspense for data fetching patterns",
+        stars: 3400,
+        forks: 320,
+        language: "JavaScript",
+      },
+      {
+        id: 5,
+        name: "gaearon/react-transform-boilerplate",
+        description: "Boilerplate for using React Transform with Babel and Webpack",
+        stars: 3800,
+        forks: 450,
+        language: "JavaScript",
+      },
+    ],
+  },
+  mojombo: {
+    username: "mojombo",
+    name: "Tom Preston-Werner",
+    bio: "GitHub co-founder. Creator of Jekyll, the static site generator. Passionate about developer tools and open source.",
+    followers: 24000,
+    following: 12,
+    publicRepos: 38,
+    languages: [
+      { name: "Ruby", percentage: 45, color: "#701516" },
+      { name: "JavaScript", percentage: 25, color: "#f1e05a" },
+      { name: "CSS", percentage: 15, color: "#563d7c" },
+      { name: "HTML", percentage: 10, color: "#e34c26" },
+      { name: "Shell", percentage: 5, color: "#89e051" },
+    ],
+    repos: [
+      {
+        id: 1,
+        name: "mojombo/jekyll",
+        description: "Blog-aware static site generator in Ruby — powering thousands of websites",
+        stars: 49000,
+        forks: 10000,
+        language: "Ruby",
+      },
+      {
+        id: 2,
+        name: "mojombo/god",
+        description: "Ruby process monitoring framework with easy configuration and event-based architecture",
+        stars: 2200,
+        forks: 230,
+        language: "Ruby",
+      },
+      {
+        id: 3,
+        name: "mojombo/chronic",
+        description: "Natural language date/time parser written in pure Ruby",
+        stars: 3200,
+        forks: 380,
+        language: "Ruby",
+      },
+      {
+        id: 4,
+        name: "mojombo/grit",
+        description: "Object-oriented Ruby bindings for Git — a fast, pure Ruby implementation",
+        stars: 1900,
+        forks: 380,
+        language: "Ruby",
+      },
+      {
+        id: 5,
+        name: "mojombo/proxymachine",
+        description: "Easy to use, event-driven proxy server DSL with high concurrency support",
+        stars: 860,
+        forks: 45,
+        language: "Ruby",
+      },
+    ],
+  },
+  yyx990803: {
+    username: "yyx990803",
+    name: "Evan You",
+    bio: "Creator of Vue.js and Vite. Independent open source developer focused on frontend tooling and frameworks.",
+    followers: 92000,
+    following: 28,
+    publicRepos: 310,
+    languages: [
+      { name: "TypeScript", percentage: 48, color: "#3178c6" },
+      { name: "JavaScript", percentage: 32, color: "#f1e05a" },
+      { name: "Rust", percentage: 10, color: "#dea584" },
+      { name: "CSS", percentage: 6, color: "#563d7c" },
+      { name: "HTML", percentage: 4, color: "#e34c26" },
+    ],
+    repos: [
+      {
+        id: 1,
+        name: "yyx990803/vue",
+        description: "Approachable, performant, and versatile framework for building web user interfaces",
+        stars: 208000,
+        forks: 34000,
+        language: "TypeScript",
+      },
+      {
+        id: 2,
+        name: "yyx990803/vite",
+        description: "Next generation frontend tooling — it's fast!",
+        stars: 72000,
+        forks: 6300,
+        language: "TypeScript",
+      },
+      {
+        id: 3,
+        name: "yyx990803/vuex",
+        description: "Centralized state management for Vue.js applications",
+        stars: 28000,
+        forks: 9600,
+        language: "JavaScript",
+      },
+      {
+        id: 4,
+        name: "yyx990803/pinia",
+        description: "Intuitive, type-safe, and flexible store for Vue with devtools support",
+        stars: 14000,
+        forks: 1200,
+        language: "TypeScript",
+      },
+      {
+        id: 5,
+        name: "yyx990803/vue-router",
+        description: "Official router for Vue.js — deeply integrated with the core library",
+        stars: 19000,
+        forks: 5600,
+        language: "JavaScript",
+      },
+      {
+        id: 6,
+        name: "yyx990803/eva",
+        description: "Experimental Vue.js expression compiler optimized for runtime performance",
+        stars: 3100,
+        forks: 180,
+        language: "TypeScript",
+      },
+    ],
+  },
+};
+
+export const getMockProfile = (username) => {
+  const lower = username.toLowerCase().trim();
+
+  if (profiles[lower]) {
+    return profiles[lower];
+  }
+
+  const firstLetter = username.charAt(0).toUpperCase();
+  return {
+    username: lower,
+    name: username,
+    bio: `Full-stack developer passionate about open source. Building tools at the intersection of developer experience and performance.`,
+    followers: Math.floor(Math.random() * 500 + 10),
+    following: Math.floor(Math.random() * 50 + 1),
+    publicRepos: Math.floor(Math.random() * 80 + 5),
+    languages,
+    repos: generateRepos(lower).slice(0, 5 + Math.floor(Math.random() * 2)),
+  };
+};
+
+export const getAvatar = (username) => avatars[username.toLowerCase()] || avatars.default;
